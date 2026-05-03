@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/../GoogleProject/D069.YOLOv8课堂行为检测系统（含报告）/.idea/D069.YOLOv8课堂行为检测系统（含报告）.iml" filepath="$PROJECT_DIR$/../GoogleProject/D069.YOLOv8课堂行为检测系统（含报告）/.idea/D069.YOLOv8课堂行为检测系统（含报告）.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../PyCharm/yolov9-main/.idea/yolov9-main.iml" filepath="$PROJECT_DIR$/../PyCharm/yolov9-main/.idea/yolov9-main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../PyCharm/yolov9-train/.idea/yolov9-train.iml" filepath="$PROJECT_DIR$/../PyCharm/yolov9-train/.idea/yolov9-train.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../水下换电站/.idea/水下换电站.iml" filepath="$PROJECT_DIR$/../水下换电站/.idea/水下换电站.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/电子海图与地理信息系统.iml" filepath="$PROJECT_DIR$/.idea/电子海图与地理信息系统.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../船舶运动控制建模/.idea/船舶运动控制建模.iml" filepath="$PROJECT_DIR$/../船舶运动控制建模/.idea/船舶运动控制建模.iml" />
+    </modules>
+  </component>
+</project>
