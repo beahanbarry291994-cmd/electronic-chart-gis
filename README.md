@@ -1,65 +1,78 @@
 # 电子海图与地理信息系统
 
-泊位海岸线位置判断系统，基于船讯网API和地理信息系统
+<div align="center">
 
-## 项目简介
+**泊位海岸线位置判断系统** — 基于船讯网API和地理信息系统
 
-本项目实现了泊位与海岸线位置关系的判断功能，集成了船讯网API获取船舶位置数据，支持多种数据源和判断方式。
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-Academic-green.svg)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/beahanbarry291994-cmd/electronic-chart-gis.svg)](https://github.com/beahanbarry291994-cmd/electronic-chart-gis/stargazers)
 
-## 功能特性
+<img src="docs/images/berth_coastline_detection.png" width="80%" alt="Berth Coastline Detection"/>
+<p><em>泊位海岸线位置判断可视化结果</em></p>
 
-- 🚢 船讯网API集成，获取实时船舶位置
-- 🗺️ 海岸线数据管理（内置数据 + OpenStreetMap）
-- 📍 泊位位置判断算法
-- 🔍 双数据源验证机制
+</div>
 
-## 项目结构
+---
+
+## Features
+
+- **船讯网API集成** — 获取实时船舶位置数据
+- **海岸线数据管理** — 内置数据 + OpenStreetMap 双数据源
+- **泊位位置判断算法** — 点在线段上的几何计算
+- **双数据源验证机制** — 交叉验证提高准确性
+- **可视化演示** — 生成算法流程图和检测结果图
+
+## Demo
+
+### 泊位海岸线检测
+
+<div align="center">
+<img src="docs/images/dual_source_comparison.png" width="80%" alt="Dual Source Comparison"/>
+<p><em>双数据源验证机制示意图</em></p>
+</div>
+
+### 算法流程
+
+<div align="center">
+<img src="docs/images/algorithm_flowchart.png" width="60%" alt="Algorithm Flowchart"/>
+<p><em>泊位海岸线位置判断算法流程图</em></p>
+</div>
+
+### 容差检测
+
+<div align="center">
+<img src="docs/images/tolerance_demo.png" width="90%" alt="Tolerance Demo"/>
+<p><em>不同容差下的检测结果对比</em></p>
+</div>
+
+## Project Structure
 
 ```
 电子海图与地理信息系统/
-├── main.py        # 基础版本 - 泊位海岸线位置判断
-├── test1.py       # 船讯网API集成版
-├── test2.py       # 船讯网数据版
-├── test3.py       # API客户端版（单船位置查询）
-├── test4.py       # 双数据源版本（内置 + OpenStreetMap）
-└── test5.py       # 简化版（内置海岸线数据）
+├── main.py                  # 基础版本 - 泊位海岸线位置判断
+├── test1.py                 # 船讯网API集成版
+├── test2.py                 # 船讯网数据版
+├── test3.py                 # API客户端版（单船位置查询）
+├── test4.py                 # 双数据源版本（内置 + OpenStreetMap）
+├── test5.py                 # 简化版（内置海岸线数据）
+├── demo_visualization.py    # 演示可视化脚本
+│
+├── docs/                    # 文档和图片
+│   └── images/              # 可视化结果图片
+│
+└── 论文文献/                 # 参考文献
 ```
 
-## 核心功能
+## Quick Start
 
-### 1. 泊位位置判断
-
-判断泊位是否位于海岸线上，支持：
-- 点在线段上的几何计算
-- 容差设置（默认 0.001 度，约 100 米）
-- 多线段遍历检测
-
-### 2. 船讯网API集成
-
-- **单船位置查询**: 通过 MMSI 获取船舶实时位置
-- **数据解析**: 自动解析船讯网返回的 JSON 数据
-- **错误处理**: 完善的异常处理机制
-
-### 3. 海岸线数据源
-
-- **内置数据**: 中国主要港口（青岛、上海、深圳、天津、大连、宁波舟山）
-- **OpenStreetMap**: 通过 Overpass API 获取真实海岸线数据
-- **双数据源验证**: 同时使用两种数据源进行交叉验证
-
-## 快速开始
-
-### 环境要求
-
-- Python 3.8+
-- requests 库
-
-### 安装依赖
+### Prerequisites
 
 ```bash
-pip install requests
+pip install requests matplotlib numpy
 ```
 
-### 运行程序
+### Run
 
 ```bash
 # 基础版本
@@ -73,6 +86,9 @@ python test4.py
 
 # 简化版本
 python test5.py
+
+# 生成可视化图片
+python demo_visualization.py
 ```
 
 ### 使用说明
@@ -87,7 +103,7 @@ python test5.py
    - 程序通过船讯网API获取位置
    - 自动获取海岸线数据进行判断
 
-## 算法说明
+## Algorithm Overview
 
 ### 点在线段判断
 
@@ -106,7 +122,21 @@ def is_berth_on_coastline(berth_data, coastline_data, tolerance):
     # 逐一判断泊位是否在当前线段上
 ```
 
-## 配置说明
+### 双数据源验证
+
+```python
+# 1. 使用内置海岸线数据进行判断
+is_on_coastline_builtin = is_berth_on_coastline(berth_data, coastline_builtin, tolerance)
+
+# 2. 使用OpenStreetMap数据进行判断
+is_on_coastline_osm = is_berth_on_coastline(berth_data, coastline_osm, tolerance)
+
+# 3. 综合判断结果
+if is_on_coastline_builtin or is_on_coastline_osm:
+    print("在海岸线上")
+```
+
+## Configuration
 
 ### API 密钥
 
@@ -121,7 +151,7 @@ API_KEY = "your_shipxy_api_key_here"
 tolerance = 0.001  # 约100米精度
 ```
 
-## 数据格式
+## Data Format
 
 ### 泊位数据
 
@@ -137,6 +167,24 @@ tolerance = 0.001  # 约100米精度
 青岛海岸线,120.3000,36.0500;120.3100,36.0600;120.3200,36.0700
 ```
 
-## 许可证
+## API Reference
+
+### ShipXYAPIClient
+
+```python
+client = ShipXYAPIClient(api_key)
+ship_data = client.get_ship_position(mmsi)
+# 返回: (船舶名称, 经度, 纬度)
+```
+
+### CoastlineDataProvider
+
+```python
+provider = CoastlineDataProvider()
+coastline = provider.get_nearest_coastline(lon, lat)
+# 返回: 最近港口的海岸线数据
+```
+
+## License
 
 本项目仅供学术研究使用
